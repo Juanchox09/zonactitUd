@@ -1,0 +1,248 @@
+<title>Avance de la tesis ActitUd</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: una columna de lectura; resumen arriba, luego objetivos, cronograma y pendientes del autor. */
+:root {
+  --bg: #f5f4f6; --panel: #ffffff; --linea: #e3e1e7; --tinta: #16141a; --suave: #5b5763; --tenue: #8b8794;
+  --rosa: #d4007e; --rosa-suave: #fde4f2; --utp: #4b2a85; --utp-suave: #efe9f8;
+  --listo: #3f7f0e; --listo-suave: #e6f4da; --curso: #a35f00; --curso-suave: #fff1d9; --pend: #5b5763; --pend-suave: #ecebef;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --texto: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131116; --panel: #1c1a20; --linea: #2e2b34; --tinta: #f1eff4; --suave: #b3aebb; --tenue: #857f8f;
+  --rosa: #ff4fae; --rosa-suave: #3a1029; --utp: #b59cf0; --utp-suave: #2a2140;
+  --listo: #8fd14f; --listo-suave: #1f2f14; --curso: #f5b04a; --curso-suave: #352612; --pend: #b3aebb; --pend-suave: #2a2830; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131116; --panel: #1c1a20; --linea: #2e2b34; --tinta: #f1eff4; --suave: #b3aebb; --tenue: #857f8f;
+  --rosa: #ff4fae; --rosa-suave: #3a1029; --utp: #b59cf0; --utp-suave: #2a2140;
+  --listo: #8fd14f; --listo-suave: #1f2f14; --curso: #f5b04a; --curso-suave: #352612; --pend: #b3aebb; --pend-suave: #2a2830; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--tinta); font: 15px/1.55 var(--texto); }
+.envoltura { max-width: 980px; margin: 0 auto; padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 36px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; letter-spacing: -0.01em }
+h2 { font-size: 20px; margin-bottom: 14px }
+h3 { font-size: 16px }
+p { margin: 0 }
+.etiqueta { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--rosa) }
+.suave { color: var(--suave) }
+.tenue { color: var(--tenue); font-size: 13px }
+.num { font-variant-numeric: tabular-nums }
+
+/* Cabecera */
+.cabecera { display: grid; gap: 10px }
+.cabecera .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--suave) }
+
+/* Resumen */
+.resumen { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 22px; display: grid; gap: 18px }
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px }
+.cifra b { display: block; font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums }
+.cifra span { font-size: 13px; color: var(--suave) }
+.cifra.listo b { color: var(--listo) } .cifra.curso b { color: var(--curso) } .cifra.pend b { color: var(--pend) }
+.barra { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px }
+.barra i { height: 12px; border-radius: 3px; background: var(--pend-suave); border: 1px solid var(--linea) }
+.barra i.listo { background: var(--listo); border-color: var(--listo) }
+.barra i.curso { background: repeating-linear-gradient(135deg, var(--curso) 0 4px, var(--curso-suave) 4px 7px); border-color: var(--curso) }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--suave) }
+.leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px }
+.leyenda .l::before { background: var(--listo) } .leyenda .c::before { background: var(--curso) } .leyenda .p::before { background: var(--pend-suave); border: 1px solid var(--linea) }
+
+/* Estado */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50% }
+.chip.listo { background: var(--listo-suave); color: var(--listo) } .chip.listo::before { background: var(--listo) }
+.chip.curso { background: var(--curso-suave); color: var(--curso) } .chip.curso::before { background: var(--curso) }
+.chip.pend { background: var(--pend-suave); color: var(--pend) } .chip.pend::before { border: 1.5px solid var(--pend) }
+
+/* Objetivos */
+.objetivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px }
+.oe { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.oe header { display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.oe .clave { font: 700 13px var(--display); color: var(--utp); background: var(--utp-suave); padding: 2px 8px; border-radius: 6px }
+.oe ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14px }
+.oe .falta { font-size: 13.5px; border-top: 1px dashed var(--linea); padding-top: 10px; color: var(--suave) }
+.oe .falta b { color: var(--tinta); font-weight: 600 }
+
+/* Cronograma */
+.tabla-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--linea); border-radius: 12px }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: middle }
+th { font-size: 12px; font-weight: 600; color: var(--suave); letter-spacing: .04em; text-transform: uppercase }
+tr:last-child td { border-bottom: 0 }
+td.sem { padding: 9px 3px; width: 46px }
+td.sem i { display: block; height: 14px; border-radius: 3px }
+td.sem i.on { background: var(--utp); opacity: .8 }
+td.n { color: var(--tenue); width: 34px }
+
+/* Pendientes y calidad */
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px }
+.caja { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0 }
+.tareas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px }
+.tareas li { display: grid; grid-template-columns: 22px 1fr; gap: 8px }
+.tareas .casilla { width: 18px; height: 18px; border: 2px solid var(--rosa); border-radius: 5px; margin-top: 2px }
+.tareas small { display: block; color: var(--suave); font-size: 13px }
+.prueba { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea); font-size: 14px }
+.prueba:last-child { border-bottom: 0 }
+.prueba b { font-variant-numeric: tabular-nums; color: var(--listo); white-space: nowrap }
+
+/* Historial */
+.historial { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 }
+.historial li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linea); font-size: 14px }
+.historial li:last-child { border-bottom: 0 }
+.historial code { font-size: 12.5px; color: var(--utp); font-family: ui-monospace, Consolas, monospace }
+.historial .nuevo { color: var(--curso) }
+footer { font-size: 13px; color: var(--tenue); border-top: 1px solid var(--linea); padding-top: 16px }
+</style>
+<style>
+.semana { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--utp-suave); color: var(--tinta); border-radius: 10px; padding: 12px 16px; font-size: 14px }
+.semana b { font-family: var(--display); color: var(--utp) }
+.semanas6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; flex: 1 1 220px; min-width: 200px }
+.semanas6 i { height: 8px; border-radius: 3px; background: var(--linea) }
+.semanas6 i.pasada { background: var(--utp); opacity: .45 } .semanas6 i.actual { background: var(--utp) }
+.chip.atraso { background: var(--rosa-suave); color: var(--rosa) } .chip.atraso::before { background: var(--rosa) }
+th.hoy, td.hoy { background: var(--utp-suave) }
+td.plazo { font-size: 13px; color: var(--suave); white-space: nowrap }
+.alerta { border: 1px solid var(--rosa); background: var(--rosa-suave); border-radius: 10px; padding: 12px 16px; font-size: 14px }
+.registro li { grid-template-columns: 92px 1fr }
+.tareas li.hecha .casilla { background: var(--listo); border-color: var(--listo) }
+.tareas li.hecha > div { text-decoration: line-through; color: var(--tenue) }
+</style>
+
+<div class="envoltura">
+
+<header class="cabecera">
+  <span class="etiqueta">Trabajo de graduación · FISC · Lic. en Desarrollo de Software</span>
+  <h1>Validación digital del carnet UTP para ActitUd en Altaplaza Mall</h1>
+  <div class="meta">
+    <span>Autor: Juan González</span><span>Asesor: Prof. Kaiser Williams</span><span>Rama de trabajo: <b>dev_juan</b></span><span class="num" id="corte">Cargando…</span>
+  </div>
+</header>
+
+<div class="semana" id="semana"><b>Cargando el registro de avance…</b></div>
+<div class="alerta" id="alerta" hidden></div>
+
+<section class="resumen" aria-labelledby="t-resumen">
+  <h2 id="t-resumen" style="margin:0">Cómo vamos</h2>
+  <p class="suave" id="resumen"></p>
+  <div class="cifras" id="cifras"></div>
+  <div class="barra" id="barra" role="img"></div>
+  <div class="leyenda"><span class="l">Lista</span><span class="c">En curso</span><span class="p">Pendiente</span></div>
+</section>
+
+<section aria-labelledby="t-crono">
+  <h2 id="t-crono">Cronograma y cumplimiento de tiempos</h2>
+  <div class="tabla-scroll">
+    <table>
+      <thead id="crono-cab"></thead>
+      <tbody id="crono"></tbody>
+    </table>
+  </div>
+  <p class="tenue" style="margin-top:8px">Barras moradas: semanas planificadas en el anteproyecto (Anexo A). Columna resaltada: semana actual. Fechas reales tomadas de los commits y de lo que reporta el autor.</p>
+</section>
+
+<section aria-labelledby="t-oe">
+  <h2 id="t-oe">Objetivos específicos</h2>
+  <div class="objetivos" id="objetivos"></div>
+</section>
+
+<section class="dos">
+  <div class="caja">
+    <h2 style="margin:0">Lo que te toca</h2>
+    <ul class="tareas" id="tareas"></ul>
+  </div>
+  <div class="caja">
+    <h2 style="margin:0">Calidad verificada</h2>
+    <div id="calidad"></div>
+    <p class="tenue" id="marcas"></p>
+  </div>
+</section>
+
+<section class="dos">
+  <div class="caja">
+    <h2 style="margin:0">Bitácora de cambios</h2>
+    <ul class="historial registro" id="registro"></ul>
+  </div>
+  <div class="caja">
+    <h2 style="margin:0">Historial en dev_juan</h2>
+    <ul class="historial" id="historial"></ul>
+  </div>
+</section>
+
+<footer>Repositorio personal: github.com/Juanchox09/zonactitUd · Datos: <code>docs/tesis/avance/avance.json</code> · Lo actualiza el agente <code>registro-avance</code>.</footer>
+</div>
+
+<script>
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const corta = (d) => `${d.getDate()} ${MESES[d.getMonth()]}`;
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const sumar = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function plazo(a, inicio, hoy) {
+  const desde = sumar(inicio, (Math.min(...a.semanas) - 1) * 7);
+  const hasta = sumar(inicio, Math.max(...a.semanas) * 7 - 1);
+  let estado;
+  if (a.estado === 'listo') {
+    const fin = a.fin_real ? fecha(a.fin_real) : hoy;
+    estado = fin < desde ? ['listo', 'Adelantada'] : fin <= hasta ? ['listo', 'A tiempo'] : ['curso', 'Lista con retraso'];
+  } else if (hoy > hasta) estado = ['atraso', 'Atrasada'];
+  else if (hoy >= desde) estado = ['curso', `En plazo, vence ${corta(hasta)}`];
+  else estado = a.estado === 'curso' ? ['listo', 'Adelantada'] : ['pend', `Inicia ${corta(desde)}`];
+  return { desde, hasta, estado };
+}
+
+function pintar(d) {
+  const inicio = fecha(d.inicio), hoy = fecha(iso(new Date()));
+  const dia = Math.floor((hoy - inicio) / 864e5), semana = Math.floor(dia / 7) + 1;
+  const fin = sumar(inicio, 41);
+  document.getElementById('corte').textContent = `Última actualización: ${corta(fecha(d.actualizado))} ${fecha(d.actualizado).getFullYear()}`;
+
+  const s6 = [1, 2, 3, 4, 5, 6].map((s) => `<i class="${s < semana ? 'pasada' : s === semana ? 'actual' : ''}"></i>`).join('');
+  const texto = semana < 1 ? `El cronograma inicia el ${corta(inicio)}.` : semana > 6 ? `El cronograma de 6 semanas terminó el ${corta(fin)} ${fin.getFullYear()}.`
+    : `Semana <b>${semana} de 6</b> · ${corta(sumar(inicio, (semana - 1) * 7))} al ${corta(sumar(inicio, semana * 7 - 1))} · cierre previsto: ${corta(fin)} ${fin.getFullYear()}`;
+  document.getElementById('semana').innerHTML = `<span>${texto}</span><div class="semanas6" aria-hidden="true">${s6}</div>`;
+
+  const filas = d.actividades.map((a) => ({ a, p: plazo(a, inicio, hoy) }));
+  const atrasadas = filas.filter((f) => f.p.estado[0] === 'atraso');
+  const alerta = document.getElementById('alerta');
+  if (atrasadas.length) { alerta.hidden = false; alerta.innerHTML = `<b>${atrasadas.length} actividad(es) atrasada(s):</b> ${atrasadas.map((f) => `${f.a.n}. ${esc(f.a.nombre)}`).join('; ')}.`; }
+
+  const cuenta = (e) => d.actividades.filter((a) => a.estado === e).length;
+  document.getElementById('resumen').textContent = d.resumen;
+  document.getElementById('cifras').innerHTML = `
+    <div class="cifra listo"><b>${cuenta('listo')}</b><span>actividades listas de ${d.actividades.length}</span></div>
+    <div class="cifra curso"><b>${cuenta('curso')}</b><span>en curso</span></div>
+    <div class="cifra pend"><b>${cuenta('pend')}</b><span>pendientes</span></div>
+    <div class="cifra"><b>${atrasadas.length}</b><span>atrasadas según el cronograma</span></div>`;
+  const barra = document.getElementById('barra');
+  barra.setAttribute('aria-label', `Actividades: ${cuenta('listo')} listas, ${cuenta('curso')} en curso, ${cuenta('pend')} pendientes`);
+  barra.innerHTML = d.actividades.map((a) => `<i class="${a.estado === 'pend' ? '' : a.estado}" title="${a.n}. ${esc(a.nombre)}"></i>`).join('');
+
+  document.getElementById('crono-cab').innerHTML = `<tr><th>N.º</th><th>Actividad</th>${[1, 2, 3, 4, 5, 6].map((s) => `<th class="${s === semana ? 'hoy' : ''}">S${s}</th>`).join('')}<th>Plazo</th><th>Cumplimiento</th></tr>`;
+  document.getElementById('crono').innerHTML = filas.map(({ a, p }) => `<tr title="${esc(a.nota)}">
+    <td class="n num">${a.n}</td><td>${esc(a.nombre)} <span class="tenue">${esc(a.oe)}</span></td>
+    ${[1, 2, 3, 4, 5, 6].map((s) => `<td class="sem ${s === semana ? 'hoy' : ''}"><i class="${a.semanas.includes(s) ? 'on' : ''}"></i></td>`).join('')}
+    <td class="plazo num">${corta(p.desde)} – ${corta(p.hasta)}</td>
+    <td><span class="chip ${p.estado[0]}">${p.estado[1]}</span></td></tr>`).join('');
+
+  document.getElementById('objetivos').innerHTML = d.objetivos.map((o) => `<article class="oe">
+    <header><span class="clave">${o.clave}</span><span class="chip ${o.estado}">${esc(o.etiqueta)}</span></header>
+    <h3>${esc(o.titulo)}</h3><ul>${o.hecho.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <p class="falta"><b>Falta:</b> ${esc(o.falta)}</p></article>`).join('');
+
+  document.getElementById('tareas').innerHTML = d.tareas_autor.map((t) => `<li class="${t.hecho ? 'hecha' : ''}"><span class="casilla" aria-label="${t.hecho ? 'Hecha' : 'Pendiente'}"></span><div>${esc(t.texto)}<small>${esc(t.detalle)}</small></div></li>`).join('');
+  document.getElementById('calidad').innerHTML = d.calidad.map((c) => `<div class="prueba"><span>${esc(c.nombre)}</span><b>${esc(c.valor)}</b></div>`).join('');
+  document.getElementById('marcas').textContent = `Marcas [COMPLETAR] o [CONFIRMAR] en el Word: ${d.marcas_completar}. Son datos de campo que no se inventan.`;
+  document.getElementById('registro').innerHTML = d.registro.map((r) => `<li><span class="tenue num">${corta(fecha(r.fecha))}</span><span>${esc(r.texto)}</span></li>`).join('');
+  document.getElementById('historial').innerHTML = d.historial.map((h) => `<li>${h.commit ? `<code>${esc(h.commit)}</code>` : '<span class="nuevo">Sin subir</span>'}<span>${esc(h.texto)}</span></li>`).join('');
+}
+
+fetch('avance.json', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(pintar)
+  .catch(() => { document.getElementById('semana').innerHTML = '<b>No se pudo cargar el registro de avance (avance.json). Vuelve a publicar la página junto con ese archivo.</b>'; });
+</script>

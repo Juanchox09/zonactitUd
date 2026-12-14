@@ -1,0 +1,58 @@
+{
+  "artefacto": "https://claude.ai/artifact/Ad8iC8CtwkTWgXuChmUyud",
+  "inicio": "2026-11-23",
+  "actualizado": "2026-11-26",
+  "resumen": "El prototipo y la parte técnica están terminados y probados. Lo que queda es el trabajo de campo (encuesta, entrevista y pruebas con usuarios) y lo que depende de sus resultados.",
+  "paginas_word": 67,
+  "marcas_completar": 46,
+  "actividades": [
+    { "n": 1, "nombre": "Información del programa ACTITUD y brechas", "oe": "OE1", "semanas": [1], "estado": "curso", "inicio_real": "2026-11-24", "fin_real": null, "nota": "Capítulo I redactado; faltan citas de la entrevista." },
+    { "n": 2, "nombre": "Encuesta a estudiantes y análisis de resultados", "oe": "OE2", "semanas": [1, 2], "estado": "curso", "inicio_real": "2026-11-24", "fin_real": null, "nota": "Instrumento y Word para Microsoft Forms listos; el formulario aún no está creado ni aplicado." },
+    { "n": 3, "nombre": "Arquitectura, componentes y flujo de validación", "oe": "OE3", "semanas": [2, 3], "estado": "listo", "inicio_real": "2026-11-23", "fin_real": "2026-11-24", "nota": "Doc. 03 (commit b278790)." },
+    { "n": 4, "nombre": "Base de datos y endpoints de la API REST", "oe": "OE3", "semanas": [3], "estado": "listo", "inicio_real": "2026-11-23", "fin_real": "2026-11-25", "nota": "MySQL y FastAPI; colección de Postman al día." },
+    { "n": 5, "nombre": "Escaneo QR y consulta de estatus con datos simulados", "oe": "OE4", "semanas": [3, 4], "estado": "listo", "inicio_real": "2026-11-23", "fin_real": "2026-11-25", "nota": "Validar exige sesión de la tienda (commit 20475cc)." },
+    { "n": 6, "nombre": "Panel administrativo para comercios", "oe": "OE5", "semanas": [4, 5], "estado": "listo", "inicio_real": "2026-11-24", "fin_real": "2026-11-25", "nota": "Ofertas, métricas y usuarios con permisos." },
+    { "n": 7, "nombre": "Integración y pruebas funcionales", "oe": "OE4", "semanas": [4], "estado": "listo", "inicio_real": "2026-11-24", "fin_real": "2026-11-25", "nota": "API 100/100, frontend 23/23, Newman 46/46." },
+    { "n": 8, "nombre": "Pruebas con usuarios y medición de indicadores", "oe": "OE6", "semanas": [5], "estado": "pend", "inicio_real": null, "fin_real": null, "nota": "Plan en doc. 04; cuestionario SUS listo." },
+    { "n": 9, "nombre": "Análisis de resultados y conclusiones", "oe": "OE6", "semanas": [5], "estado": "pend", "inicio_real": null, "fin_real": null, "nota": "Depende de las actividades 2 y 8." },
+    { "n": 10, "nombre": "Revisión final del documento y anexos", "oe": "—", "semanas": [6], "estado": "curso", "inicio_real": "2026-11-26", "fin_real": null, "nota": "Borrador en Word de 67 páginas (commit d5407b7)." },
+    { "n": 11, "nombre": "Presentación y defensa", "oe": "—", "semanas": [6], "estado": "pend", "inicio_real": null, "fin_real": null, "nota": "PowerPoint y lector QR." }
+  ],
+  "objetivos": [
+    { "clave": "OE1", "titulo": "Programa ACTITUD y brechas de la validación actual", "estado": "curso", "etiqueta": "Casi listo", "hecho": ["Capítulo I redactado (doc. 01 y Word)", "Correo de Altaplaza y arte oficial en anexos"], "falta": "Citas de la entrevista a mercadeo (2 marcas [COMPLETAR])." },
+    { "clave": "OE2", "titulo": "Perfil y volumen de estudiantes", "estado": "curso", "etiqueta": "Instrumentos listos", "hecho": ["Encuesta de 21 preguntas, muestra n = 353 (mínimo 204)", "Word preliminar para Microsoft Forms", "Guía de entrevista a mercadeo"], "falta": "Crear el formulario en Forms, aplicarlo, hacer la entrevista y analizar resultados." },
+    { "clave": "OE3", "titulo": "Arquitectura, datos, autenticación y seguridad", "estado": "listo", "etiqueta": "Listo", "hecho": ["Componentes, modelo de datos y flujos (doc. 03)", "Ley 81: HMAC de la cédula, k-anonimato, scrypt", "Diagramas corregidos para GitHub"], "falta": "Revisión del asesor." },
+    { "clave": "OE4", "titulo": "Prototipo de validación con QR", "estado": "listo", "etiqueta": "Listo", "hecho": ["Escaneo QR y consulta a la API UTP simulada", "Exige sesión de la tienda; descuento automático del día", "\"No se pudo verificar\" cuando la UTP no responde"], "falta": "Nada técnico. Mejoras futuras van al Capítulo VI." },
+    { "clave": "OE5", "titulo": "Panel administrativo de comercios", "estado": "listo", "etiqueta": "Listo", "hecho": ["Ofertas, días, vigencia y métricas por tienda", "Usuarios con permisos: cajero o administrador", "Reportes globales solo para el admin"], "falta": "Nada técnico." },
+    { "clave": "OE6", "titulo": "Evaluación con usuarios", "estado": "pend", "etiqueta": "Pendiente", "hecho": ["Plan de pruebas de campo (doc. 04) y cuestionario SUS", "Reporte automático de tiempos y tasa de éxito"], "falta": "Hacer las pruebas con cajeros y estudiantes y llenar las tablas del Capítulo V." }
+  ],
+  "tareas_autor": [
+    { "texto": "Crear la encuesta en Microsoft Forms y difundirla", "detalle": "Importación rápida con docs/tesis/formularios/. Meta: 353 respuestas antes del 6 de diciembre (fin de la semana 2).", "hecho": false },
+    { "texto": "Entrevista con mercadeo de Altaplaza", "detalle": "Guía del Instrumento B, de 30 a 45 minutos. Idealmente antes del 29 de noviembre (actividad 1).", "hecho": false },
+    { "texto": "Pruebas con usuarios (OE6)", "detalle": "Semana 5: del 21 al 27 de diciembre. SUS al final de cada sesión.", "hecho": false },
+    { "texto": "Confirmar con el asesor", "detalle": "\"Teórico\" o \"Teórico Práctico\" en la portada; formato FISC; metas de las pruebas.", "hecho": false },
+    { "texto": "Dedicatoria y agradecimiento", "detalle": "Partes personales del documento en Word.", "hecho": false },
+    { "texto": "Presentación en PowerPoint y lector QR", "detalle": "Semana 6: del 28 de diciembre al 3 de enero.", "hecho": false }
+  ],
+  "calidad": [
+    { "nombre": "Pruebas de la API (pytest)", "valor": "100 / 100" },
+    { "nombre": "Pruebas del frontend", "valor": "23 / 23" },
+    { "nombre": "Colección de Postman (Newman)", "valor": "46 / 46" },
+    { "nombre": "Revisión visual en escritorio y 390 px", "valor": "Sin errores" },
+    { "nombre": "Documento Word revisado en PDF", "valor": "67 págs." }
+  ],
+  "historial": [
+    { "fecha": "2026-11-26", "commit": null, "texto": "OE2: encuesta para Microsoft Forms y pasos de montaje (sección A.6 del doc. 02)" },
+    { "fecha": "2026-11-26", "commit": "d5407b7", "texto": "Documento de tesis en Word (capítulos I a VI, índices y anexos)" },
+    { "fecha": "2026-11-25", "commit": "20475cc", "texto": "OE4 y OE5: validar exige sesión de la tienda y gestión de usuarios con permisos" },
+    { "fecha": "2026-11-24", "commit": "b278790", "texto": "OE1, OE2, OE3 y OE6: documentos de la tesis y reglas del proyecto" },
+    { "fecha": "2026-11-24", "commit": "f3985b1", "texto": "OE5 y OE6: panel del comercio y reporte de validación" },
+    { "fecha": "2026-11-24", "commit": "c166e0f", "texto": "Descuento por tienda al validar y login de administrador para reportes" },
+    { "fecha": "2026-11-23", "commit": "05ece0a", "texto": "Propuesta de reportería del programa ActitUd" },
+    { "fecha": "2026-11-23", "commit": "dc90a3a", "texto": "Primera versión: validación digital del carnet UTP" }
+  ],
+  "registro": [
+    { "fecha": "2026-11-26", "texto": "Se fija el inicio del cronograma en el lunes 23 de noviembre de 2026 (semana 1). Se crea el registro de avance y el agente registro-avance." },
+    { "fecha": "2026-11-26", "texto": "OE2: Word preliminar para importar la encuesta en Microsoft Forms. El formulario todavía no se ha creado en la cuenta @utp.ac.pa." }
+  ]
+}
