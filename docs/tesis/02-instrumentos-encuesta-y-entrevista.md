@@ -119,6 +119,29 @@ n = 4,300 × 3.8416 × 0.25 / (0.0025 × 4,299 + 0.9604) = 4,129.72 / 11.7079 �
 4. **Cruces:** facultad × frecuencia de visita; uso de ACTITUD × tenencia de tarjeta; carnet digital × disposición.
 5. **Presentación:** tablas y gráficos de barras en el Capítulo I (brechas) y en el Capítulo III (requisitos), con la exportación del formulario como anexo.
 
+### A.6 Montaje en Microsoft Forms
+
+La versión preliminar está en [`formularios/Encuesta-estudiantes-MicrosoftForms.docx`](formularios/Encuesta-estudiantes-MicrosoftForms.docx), con el formato que lee la **importación rápida** de Forms.
+
+1. Entrar a <https://forms.office.com> con la cuenta @utp.ac.pa → **Importación rápida** → subir el Word.
+2. Revisar lo que Forms no detecta solo:
+   - **Obligatorias:** todas, menos la 25.
+   - **Varias respuestas:** activar en las preguntas 8, 10, 16 y 23. Activar la opción **"Otro"** en las preguntas 10, 16 y 23 y borrar la opción de texto "Otro".
+   - **Escalas 1 a 5 (18 a 22):** se pueden dejar como opción única o convertir a **Calificación** (5 niveles). Las preguntas 19 a 22 también se pueden unir en una sola pregunta de tipo **Likert**.
+   - **Pregunta 24:** recrearla como tipo **Clasificación** con las mismas 4 opciones.
+   - **Pregunta 25:** tipo **Texto**, respuesta larga.
+3. **Ramificación** (menú ··· → *Agregar ramificación*):
+   - Pregunta 2, respuesta "No" → *Fin del formulario*.
+   - Pregunta 12, respuesta "No lo conocía" → ir a la pregunta 16.
+4. **Configuración:** marcar *Cualquier persona puede responder* (o solo personas de la UTP), desmarcar *Registrar el nombre* y no pedir correo, para mantener el anonimato.
+5. Compartir el formulario con su **código QR** en el campus y en los grupos de estudiantes. Al cerrar, exportar las respuestas a Excel para el análisis (A.5).
+
+**Equivalencia de la numeración** (Forms numera el consentimiento como la pregunta 1):
+
+| Microsoft Forms | 1 | 2 a 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
+|---|---|---|---|---|---|---|---|---|---|
+| Este documento (A.3) | Consentimiento | P1 a P17 | P18a | P18b | P18c | P18d | P19 | P20 | P21 |
+
 ---
 
 ## Instrumento B: Guía de entrevista semiestructurada a mercadeo de Altaplaza Mall

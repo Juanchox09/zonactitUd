@@ -70,7 +70,13 @@ Si una idea no encaja en ningún objetivo, se anota como "mejora futura" (Capít
   - **No fusionar `dev_juan` en `main` sin que el autor lo pida.**
 - Hacer commit y push solo cuando el autor lo pida. Mensajes en español que indiquen el objetivo (p. ej. "OE5: …").
 
-## 7. Comunicación
+## 7. Registro de avance
+
+- El avance y el cumplimiento del cronograma están en `docs/tesis/avance/avance.json`. Se publican en el artefacto "Avance de la tesis ActitUd" (<https://claude.ai/artifact/Ad8iC8CtwkTWgXuChmUyud>).
+- La semana 1 empezó el lunes 23 de noviembre de 2026.
+- Al terminar una tarea, después de un commit o cuando el autor reporte trabajo de campo, se invoca al agente **`registro-avance`** (`.claude/agents/registro-avance.md`) para actualizar el registro y publicarlo.
+
+## 8. Comunicación
 
 - Responder en español, en términos que el autor pueda llevar a la tesis y a la defensa.
 - Al terminar una tarea, decir qué objetivo cubre, qué falta para cumplirlo completo y qué le toca hacer al autor (encuestas, entrevistas, pruebas con usuarios).
