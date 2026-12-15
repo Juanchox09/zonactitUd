@@ -46,7 +46,8 @@ services:
       UTP_API_URL: http://mock-utp:8090/api/v1
       UTP_CLIENT_ID: carnet-qr-tesis
       UTP_CLIENT_SECRET: ${UTP_CLIENT_SECRET:?falta en .env}
-      CORS_ORIGIN: https://${DOMINIO:?falta en .env}
+      # El sitio de GitHub Pages y el que sirve este mismo servidor.
+      CORS_ORIGIN: ${ORIGEN_SITIO:-https://juanchox09.github.io},https://${DOMINIO:?falta en .env}
       CLAVE_SESION: ${CLAVE_SESION:?falta en .env}
       CLAVE_ANONIMIZACION: ${CLAVE_ANONIMIZACION:?falta en .env}
       ADMIN_CONTRASENA: ${ADMIN_CONTRASENA:?falta en .env}

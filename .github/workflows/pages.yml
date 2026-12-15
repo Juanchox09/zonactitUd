@@ -1,7 +1,8 @@
 # Publica la app de escaneo (frontend/) en GitHub Pages cada vez que se actualiza main.
-# GitHub Pages solo sirve archivos estáticos: la app corre en modo demostración, con los
-# estudiantes ficticios de frontend/src/services/datos-demo.json. La API en Python y MySQL
-# no se ejecutan aquí.
+# GitHub Pages solo sirve archivos estáticos: la API en Python y MySQL viven en otro servidor
+# (docs/despliegue-aws.md). Su dirección se define en el repositorio, en Settings → Secrets and
+# variables → Actions → Variables → VITE_API_URL (p. ej. https://3-14-15-92.sslip.io/api).
+# Sin esa variable la app corre en modo demostración, con estudiantes ficticios.
 name: Publicar en GitHub Pages
 
 on:
@@ -38,8 +39,8 @@ jobs:
         env:
           # La página vive en https://<usuario>.github.io/<repositorio>/
           BASE_PATH: /${{ github.event.repository.name }}/
-          # Vacía = modo demostración (no hay servidor de API en GitHub Pages).
-          VITE_API_URL: ''
+          # Vacía = modo demostración.
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

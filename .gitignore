@@ -9,6 +9,7 @@ __pycache__/
 # Entorno y datos locales
 .env
 !.env.example
+.desplegado
 backend/data/*.db
 backend/data/*.db-*
 # Generados
