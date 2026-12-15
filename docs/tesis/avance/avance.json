@@ -2,7 +2,7 @@
   "artefacto": "https://claude.ai/artifact/Ad8iC8CtwkTWgXuChmUyud",
   "inicio": "2026-11-23",
   "actualizado": "2026-12-15",
-  "resumen": "El prototipo y la parte técnica están terminados y probados. El trabajo de campo está atrasado: la encuesta ya está publicada pero sin respuestas y la entrevista no consta como hecha. Faltan además las pruebas con usuarios y lo que depende de sus resultados.",
+  "resumen": "El prototipo está terminado y probado, y ya está desplegado en AWS con datos simulados (GitHub Pages sigue en modo demostración). El trabajo de campo está atrasado: la encuesta está publicada pero sin respuestas y la entrevista no consta como hecha. Faltan además las pruebas con usuarios y lo que depende de sus resultados.",
   "paginas_word": 67,
   "marcas_completar": 46,
   "actividades": [
@@ -92,7 +92,7 @@
       "estado": "listo",
       "inicio_real": "2026-11-24",
       "fin_real": "2026-11-25",
-      "nota": "API 102/102, frontend 23/23, Newman 46/46."
+      "nota": "API 107/107, frontend 23/23, Newman 46/46."
     },
     {
       "n": 8,
@@ -175,7 +175,8 @@
       "hecho": [
         "Componentes, modelo de datos y flujos (doc. 03)",
         "Ley 81: HMAC de la cédula, k-anonimato, scrypt",
-        "Diagramas corregidos para GitHub"
+        "Diagramas corregidos para GitHub",
+        "Archivos de despliegue en AWS y la API exige claves propias en producción (commit b4364be)"
       ],
       "falta": "Revisión del asesor."
     },
@@ -187,10 +188,12 @@
       "hecho": [
         "Escaneo QR y consulta a la API UTP simulada",
         "Exige sesión de la tienda; descuento automático del día",
-        "El registro manual de canjes (POST /api/canjes) también aplica la oferta vigente hoy, sin dejar elegirla (sin commit)",
-        "\"No se pudo verificar\" cuando la UTP no responde"
+        "El registro manual de canjes (POST /api/canjes) también aplica la oferta vigente hoy, sin dejar elegirla (commit 397c466)",
+        "\"No se pudo verificar\" cuando la UTP no responde",
+        "Despliegue preparado: GitHub Pages podrá usar la API del servidor (VITE_API_URL), actualización automática y flujo de pruebas en GitHub (commit 4737674)",
+        "Servidor de AWS creado y desplegado desde dev_juan con datos simulados: https://13-58-84-27.sslip.io (responde 200, rechaza la contraseña de desarrollo y los puertos 3306 y 4000 están cerrados)"
       ],
-      "falta": "Nada técnico. Mejoras futuras van al Capítulo VI."
+      "falta": "Probar el inicio de sesión en el navegador contra el servidor, activar la actualización automática, configurar VITE_API_URL en GitHub y, solo si el autor lo pide, pasar dev_juan a main. Mejoras futuras van al Capítulo VI."
     },
     {
       "clave": "OE5",
@@ -211,9 +214,10 @@
       "etiqueta": "Pendiente",
       "hecho": [
         "Plan de pruebas de campo (doc. 04) y cuestionario SUS",
-        "Reporte automático de tiempos y tasa de éxito"
+        "Reporte automático de tiempos y tasa de éxito",
+        "Servidor de AWS desplegado con datos simulados"
       ],
-      "falta": "Hacer las pruebas con cajeros y estudiantes y llenar las tablas del Capítulo V."
+      "falta": "Probar el inicio de sesión en el servidor, hacer las pruebas con cajeros y estudiantes y llenar las tablas del Capítulo V."
     }
   ],
   "tareas_autor": [
@@ -230,6 +234,16 @@
     {
       "texto": "Entrevista con mercadeo de Altaplaza",
       "detalle": "Guía del Instrumento B, de 30 a 45 minutos. La meta era el 29 de noviembre (actividad 1): está atrasada.",
+      "hecho": false
+    },
+    {
+      "texto": "Crear el servidor de AWS y desplegar",
+      "detalle": "Hecho el 15 de diciembre: EC2 t3.small (us-east-2), plan gratuito, en https://13-58-84-27.sslip.io.",
+      "hecho": true
+    },
+    {
+      "texto": "Terminar la puesta en marcha del servidor",
+      "detalle": "Probar el inicio de sesión en el navegador, activar la actualización automática, crear la variable VITE_API_URL en GitHub y decidir si dev_juan pasa a main. Antes de las pruebas de la semana 5.",
       "hecho": false
     },
     {
@@ -256,7 +270,7 @@
   "calidad": [
     {
       "nombre": "Pruebas de la API (pytest)",
-      "valor": "102 / 102"
+      "valor": "107 / 107"
     },
     {
       "nombre": "Pruebas del frontend",
@@ -278,7 +292,22 @@
   "historial": [
     {
       "fecha": "2026-12-15",
-      "commit": null,
+      "commit": "4737674",
+      "texto": "OE4 y OE6: GitHub Pages podrá usar la API del servidor, actualización automática y flujo de pruebas en GitHub"
+    },
+    {
+      "fecha": "2026-12-15",
+      "commit": "3a177db",
+      "texto": "OE4: traer main a dev_juan (flujo de GitHub Pages y ajustes para celulares)"
+    },
+    {
+      "fecha": "2026-12-15",
+      "commit": "b4364be",
+      "texto": "OE3 y OE4: archivos de despliegue en AWS y la API exige claves propias en producción"
+    },
+    {
+      "fecha": "2026-12-15",
+      "commit": "804b478",
       "texto": "OE2: la encuesta de Forms pasa de 25 a 21 preguntas (se quitan año, edad, jornada y la pregunta sobre conocer a alguien que use el beneficio sin ser activo; 4 preguntas reescritas; horario corregido). Word, PDF y doc. 02 actualizados"
     },
     {
@@ -335,7 +364,15 @@
   "registro": [
     {
       "fecha": "2026-12-15",
-      "texto": "OE2: la encuesta de Forms se redujo de 25 a 21 preguntas (Word, PDF y doc. 02 actualizados, sin commit). Sigue sin difundirse y con 0 respuestas; el autor la va a difundir."
+      "texto": "OE4 y OE6: se creó el servidor de AWS (EC2 t3.small, us-east-2, plan gratuito) y se desplegó desde dev_juan en https://13-58-84-27.sslip.io con datos simulados; GitHub Pages sigue en modo demostración y falta probar el inicio de sesión en el navegador."
+    },
+    {
+      "fecha": "2026-12-15",
+      "texto": "OE3, OE4 y OE6: quedó preparado el despliegue en AWS y subido a dev_juan (b4364be, 3a177db, 4737674); el servidor todavía no está creado y main no cambió."
+    },
+    {
+      "fecha": "2026-12-15",
+      "texto": "OE2: la encuesta de Forms se redujo de 25 a 21 preguntas (Word, PDF y doc. 02 actualizados, commit 804b478). Sigue sin difundirse y con 0 respuestas; el autor la va a difundir."
     },
     {
       "fecha": "2026-12-14",
