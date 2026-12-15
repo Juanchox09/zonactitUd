@@ -86,7 +86,6 @@ class Error(BaseModel):
 
 class SolicitudCanje(BaseModel):
     comercio_id: int | None = None  # el personal de tienda usa la de su sesión
-    descuento_id: int
     cedula: str | None = Field(None, max_length=30)
     qr: str | None = Field(None, max_length=512)
     monto_compra: Decimal | None = Field(None, gt=0, le=100_000, decimal_places=2)
@@ -483,10 +482,10 @@ def crear_app(config: Configuracion | None = None, *, cliente: ClienteUtp | None
         solicitud.comercio_id = tienda_que_valida(usuario, solicitud.comercio_id)
         if bloqueo := limite_excedido(request):
             return bloqueo
-        with app.state.sesiones() as sesion:
-            descuento = sesion.get(Descuento, solicitud.descuento_id)
-            if not descuento or not descuento.activo or descuento.comercio_id != solicitud.comercio_id:
-                return _error(400, "El descuento no pertenece a ese comercio o no está activo.")
+        # Igual que al validar: nadie elige el descuento, se aplica la oferta vigente hoy en la tienda.
+        descuento = descuento_principal(solicitud.comercio_id)
+        if descuento is None:
+            return _error(400, motivo_sin_descuento(solicitud.comercio_id))
         cliente: ClienteUtp = app.state.cliente
         try:
             if solicitud.cedula is not None:

@@ -658,7 +658,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{ \"comercio_id\": {{comercio_id}}, \"descuento_id\": {{descuento_id}}, \"cedula\": \"8-123-456\", \"monto_compra\": 12.50 }"
+              "raw": "{ \"comercio_id\": {{comercio_id}}, \"cedula\": \"8-123-456\", \"monto_compra\": 12.50 }"
             }
           },
           "event": [
@@ -690,7 +690,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{ \"comercio_id\": {{comercio_id}}, \"descuento_id\": {{descuento_id}}, \"cedula\": \"8-234-567\" }"
+              "raw": "{ \"comercio_id\": {{comercio_id}}, \"cedula\": \"8-234-567\" }"
             }
           },
           "event": [

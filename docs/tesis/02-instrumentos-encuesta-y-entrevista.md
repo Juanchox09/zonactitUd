@@ -92,13 +92,13 @@ n = 4,300 × 3.8416 × 0.25 / (0.0025 × 4,299 + 0.9604) = 4,129.72 / 11.7079 �
     |---|---|---|---|---|---|
     | a. Validar con el QR del carnet sería más rápido que con una tarjeta física | ○ | ○ | ○ | ○ | ○ |
     | b. Es justo que el descuento sea solo para estudiantes activos | ○ | ○ | ○ | ○ | ○ |
-    | c. Me sentiría cómodo(a) si el sistema solo confirma que estoy activo, sin guardar mi cédula | ○ | ○ | ○ | ○ | ○ |
+    | c. Me sentiría cómodo(a) si el sistema registra mi canje con un código cifrado, sin guardar mi nombre ni mi cédula | ○ | ○ | ○ | ○ | ○ |
     | d. Usaría más el programa si no tuviera que cargar otra tarjeta | ○ | ○ | ○ | ○ | ○ |
 
 19. ¿Qué te preocuparía de validar con el QR? *(selección múltiple)*
     ☐ Privacidad de mis datos ☐ Que no haya señal o internet ☐ Batería del celular ☐ Que el cajero no sepa usarlo ☐ Nada ☐ Otro: ____
-20. ¿Qué tipo de beneficio te motivaría más? *(ordena del 1 al 4)*
-    ___ Porcentaje de descuento en comida ___ 2x1 ___ Descuentos en ropa y tecnología ___ Entretenimiento
+20. Ordena del 1 (más) al 3 (menos) las categorías en las que te motivaría tener beneficios.
+    ___ Shopping ___ Restaurantes ___ Entretenimiento
 21. Comentario o sugerencia (opcional): ____________________
 
 ### A.4 Relación de cada pregunta con el objetivo
@@ -109,7 +109,7 @@ n = 4,300 × 3.8416 × 0.25 / (0.0025 × 4,299 + 0.9604) = 4,129.72 / 11.7079 �
 | Volumen potencial | 6–10 | % que visita el mall al menos una vez al mes × N ≈ estudiantes potenciales; gasto típico |
 | Brechas del proceso actual | 11–15 | % que conoce el programa o lo usa; % sin tarjeta; frecuencia de verificación; percepción de uso indebido |
 | Aceptación de la solución | 16–19 | % con carnet digital activo; disposición media (P17); acuerdo con las afirmaciones (P18) |
-| Diseño de la oferta | 20 | Preferencia de tipo de beneficio (insumo para los comercios) |
+| Diseño de la oferta | 20 | Preferencia por categoría de beneficio (insumo para los comercios) |
 
 ### A.5 Plan de análisis
 

@@ -134,6 +134,7 @@ Los "perfiles estudiantiles simulados" que pide el anteproyecto viven en una bas
 | "Válidos hasta el 31 de diciembre de 2026" | Campos `vigente_desde` y `vigente_hasta` |
 | Restricciones (precio regular, no acumulable, etc.) | Campo `condiciones`, visible para el comercio |
 | "No son transferibles" | Validación en tiempo real con identidad (nombre del titular en pantalla) y alerta de "mismo carnet en dos tiendas en menos de 10 minutos" |
+| El cliente no elige el descuento | Tanto al validar como en `POST /api/canjes` se aplica la oferta vigente hoy (la principal o, si no aplica, la primera vigente) |
 | Un escaneo repetido no es otro descuento | El mismo estudiante en la misma tienda dentro de 10 minutos devuelve el canje existente |
 | Una oferta usada no se borra | Si tiene canjes solo se puede desactivar, para conservar el historial |
 

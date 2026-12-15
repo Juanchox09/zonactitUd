@@ -94,7 +94,7 @@ docker compose run --rm -v ./frontend/demo-qr:/salida mock-utp python generar_qr
 | GET | `/api/validacion/tienda` | tienda de la sesión, sus ofertas disponibles hoy y la que se aplicará |
 | GET | `/api/salud` | estado de la API y de la base |
 | GET | `/api/comercios` | tiendas con al menos una oferta vigente hoy (selector del admin) |
-| POST | `/api/canjes` | registra un descuento aplicado, solo si el estudiante está activo (con sesión) |
+| POST | `/api/canjes` | registra la oferta vigente hoy en la tienda, solo si el estudiante está activo (con sesión) |
 | POST | `/api/auth/login` | inicia sesión `{ usuario, contrasena }` (rol `admin` o `comercio`) y devuelve el token |
 | GET | `/api/auth/sesion` | usuario de la sesión actual (y su tienda, si es de comercio) |
 | GET | `/api/panel/comercios/{id}` | tienda, sus ofertas y usuarios. **Comercio: solo la suya; admin: cualquiera** |

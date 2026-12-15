@@ -92,7 +92,7 @@ docker compose exec api python -m scripts.sembrar_reporteria --reiniciar
 
 **Cómo se registra un canje.** En el validador, el cajero elige su tienda. Al validar con `GET /api/carnets/validar?cedula=…&comercio_id=…`, si la API UTP confirma que el estudiante está **activo**, la API busca el descuento principal de esa tienda, guarda el canje con su porcentaje y lo devuelve en `descuento` para que la app muestre cuál aplicar. Inactivos y no encontrados no generan canje. Una segunda validación del mismo estudiante en la misma tienda antes de 10 minutos no se duplica.
 
-`POST /api/canjes` sigue disponible para registrar un canje con el monto de la compra: responde 409 si el estudiante está inactivo y 404 si no existe.
+`POST /api/canjes` sigue disponible para registrar un canje con el monto de la compra. No recibe el descuento: aplica la oferta vigente hoy, igual que al validar. Responde 409 si el estudiante está inactivo y 404 si no existe.
 
 **Reportes:** usuario `admin`, contraseña `actitud2026` (solo desarrollo; se cambian con `ADMIN_USUARIO` y `ADMIN_CONTRASENA`).
 

@@ -70,7 +70,7 @@ def test_sin_sesion_no_se_puede_validar(api):
     crear_tienda(api)
     assert api.get("/api/carnets/validar", params={"cedula": "8-123-456"}).status_code == 401
     assert api.post("/api/carnets/validar-imagen", files={"imagen": ("q.png", b"x", "image/png")}).status_code == 401
-    assert api.post("/api/canjes", json={"descuento_id": 1, "cedula": "8-123-456"}).status_code == 401
+    assert api.post("/api/canjes", json={"cedula": "8-123-456"}).status_code == 401
     assert canjes(api) == []
     with api.app.state.sesiones() as sesion:
         assert sesion.scalars(select(Validacion)).all() == []
@@ -164,3 +164,42 @@ def test_usuario_desactivado_pierde_la_sesion(api):
     with api.app.state.sesiones.begin() as sesion:
         sesion.scalars(select(Usuario)).one().activo = False
     assert api.get("/api/reportes", headers={"Authorization": f"Bearer {token}"}).status_code == 401
+
+
+def test_canje_aplica_la_oferta_del_dia_aunque_se_pida_otra(api):
+    """POST /api/canjes sigue las mismas reglas que validar: el cliente no elige el descuento."""
+    from datetime import timedelta
+
+    from app.db import Descuento
+    from app.reportes import ahora_panama
+
+    tienda, caja = crear_tienda(api)
+    hoy = ahora_panama().date()
+    otro_dia = str((hoy.weekday() + 1) % 7)
+    with api.app.state.sesiones.begin() as sesion:
+        vigente = sesion.scalars(select(Descuento).where(Descuento.comercio_id == tienda, Descuento.principal)).one()
+        fuera_de_dia = Descuento(comercio_id=tienda, tipo="porcentaje", porcentaje=50, descripcion="Otro día",
+                                 dias_semana=otro_dia)
+        vencido = Descuento(comercio_id=tienda, tipo="porcentaje", porcentaje=40, descripcion="Vencida",
+                            vigente_hasta=hoy - timedelta(days=1))
+        sesion.add_all([fuera_de_dia, vencido])
+        sesion.flush()
+        esperado, pedidos = vigente.id, [fuera_de_dia.id, vencido.id]
+    for pedido in pedidos:
+        r = api.post("/api/canjes", json={"descuento_id": pedido, "cedula": "8-123-456"}, headers=caja)
+        assert r.status_code in (200, 201), r.text
+    assert [c.descuento_id for c in canjes(api)] == [esperado]
+
+
+def test_canje_sin_ofertas_vigentes_hoy_se_rechaza(api):
+    from app.db import Descuento
+    from app.reportes import ahora_panama
+
+    tienda, caja = crear_tienda(api)
+    otro_dia = str((ahora_panama().date().weekday() + 1) % 7)
+    with api.app.state.sesiones.begin() as sesion:
+        for oferta in sesion.scalars(select(Descuento).where(Descuento.comercio_id == tienda)):
+            oferta.dias_semana = otro_dia
+    r = api.post("/api/canjes", json={"cedula": "8-123-456"}, headers=caja)
+    assert r.status_code == 400 and "ofertas vigentes" in r.json()["error"]
+    assert canjes(api) == []
