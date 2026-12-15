@@ -2098,3 +2098,96 @@ button {
   color: #b9b9c0;
   font-size: 0.8rem;
 }
+
+/* ---------------------------------------------------------------- ajustes para celular */
+
+/* El espaciado entre letras deja un espacio extra después de la última letra y corre el texto a la
+   izquierda; este relleno lo compensa para que quede centrado de verdad. */
+.bienvenida-lema {
+  padding-left: 0.22em;
+}
+
+.bienvenida-pie {
+  padding-left: 0.04em;
+  text-wrap: balance;
+}
+
+.bienvenida-centro,
+.bienvenida-pie {
+  z-index: 1;
+}
+
+@media (max-width: 700px) {
+  /* Las dos franjas cruzan la pantalla en diagonal POR DETRÁS del texto, más tenues que en
+     computadora para que el logo, el mensaje de carga y el pie se lean bien encima de ellas. */
+  .bienvenida-franja {
+    --inclinacion: -18deg;
+    top: -20%;
+    bottom: -20%;
+    opacity: 0.4;
+  }
+
+  .franja-rosa {
+    right: 8%;
+    width: 44px;
+  }
+
+  .franja-lima {
+    right: calc(8% - 32px);
+    width: 16px;
+  }
+
+  /* El texto que pasa sobre las franjas: un poco más claro y con sombra suave para separarlo. */
+  .bienvenida-lema,
+  .bienvenida-mensaje,
+  .bienvenida-pie {
+    text-shadow: 0 1px 10px rgb(0 0 0 / 75%);
+  }
+
+  .bienvenida-mensaje {
+    color: rgb(255 255 255 / 78%);
+  }
+
+  .bienvenida-pie {
+    color: rgb(255 255 255 / 72%);
+  }
+
+  .bienvenida-lema {
+    font-size: clamp(0.85rem, 4.2vw, 1.15rem);
+    letter-spacing: 0.16em;
+    padding-left: 0.16em;
+  }
+
+  /* "Altaplaza Mall" y "Universidad Tecnológica de Panamá" en dos líneas centradas. */
+  .bienvenida-pie {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    line-height: 1.35;
+  }
+
+  .bienvenida-pie-separador {
+    display: none;
+  }
+}
+
+/* Celulares angostos (320–380 px): que el lema de la cabecera y las pestañas quepan en una línea. */
+@media (max-width: 380px) {
+  .marca-lema {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+
+  .segmento {
+    gap: 6px;
+    padding: 8px 4px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  .segmento svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+}
