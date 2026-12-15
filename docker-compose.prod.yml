@@ -1,0 +1,73 @@
+# Despliegue en un servidor (ver docs/despliegue-aws.md). Se usa solo, no junto con docker-compose.yml:
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Solo "web" publica puertos; MySQL, el mock de la UTP y la API quedan en la red interna.
+name: actitud-prod
+
+services:
+  mysql:
+    image: mysql:8.4.3
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?falta en .env}
+      CLAVE_BD_ACTITUD: ${CLAVE_BD_ACTITUD:?falta en .env}
+      CLAVE_BD_UTP: ${CLAVE_BD_UTP:?falta en .env}
+      TZ: America/Panama
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes:
+      - mysql-datos:/var/lib/mysql
+      - ./db/init/00-bases.sql:/docker-entrypoint-initdb.d/00-bases.sql:ro
+      - ./db/init/01-utp-mock.sql:/docker-entrypoint-initdb.d/01-utp-mock.sql:ro
+      - ./deploy/99-claves.sh:/docker-entrypoint-initdb.d/99-claves.sh:ro
+    healthcheck:
+      # Por TCP: durante la inicialización MySQL no escucha en la red, así la API no arranca antes de tiempo.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --protocol=tcp -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  mock-utp:
+    build: ./mock-utp
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_USER: utp_mock
+      MYSQL_PASSWORD: ${CLAVE_BD_UTP:?falta en .env}
+      MYSQL_DATABASE: utp_mock
+      MOCK_CLIENT_SECRET: ${UTP_CLIENT_SECRET:?falta en .env}
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      ENTORNO: produccion
+      DATABASE_URL: mysql+pymysql://actitud:${CLAVE_BD_ACTITUD:?falta en .env}@mysql:3306/actitud?charset=utf8mb4
+      UTP_API_URL: http://mock-utp:8090/api/v1
+      UTP_CLIENT_ID: carnet-qr-tesis
+      UTP_CLIENT_SECRET: ${UTP_CLIENT_SECRET:?falta en .env}
+      CORS_ORIGIN: https://${DOMINIO:?falta en .env}
+      CLAVE_SESION: ${CLAVE_SESION:?falta en .env}
+      CLAVE_ANONIMIZACION: ${CLAVE_ANONIMIZACION:?falta en .env}
+      ADMIN_CONTRASENA: ${ADMIN_CONTRASENA:?falta en .env}
+    depends_on:
+      mysql: { condition: service_healthy }
+      mock-utp: { condition: service_started }
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      DOMINIO: ${DOMINIO:?falta en .env}
+    ports:
+      - "${PUERTO_HTTP:-80}:80"
+      - "${PUERTO_HTTPS:-443}:443"
+    volumes:
+      - caddy-datos:/data
+    depends_on: [api]
+
+volumes:
+  mysql-datos:
+  caddy-datos:

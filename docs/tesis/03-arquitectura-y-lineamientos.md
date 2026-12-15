@@ -273,6 +273,8 @@ Marco de referencia: **Ley 81 de 26 de marzo de 2019 sobre protección de datos 
 | P8 | Transparencia | Aviso al estudiante (en la tienda o en el carnet digital) de que la validación consulta a la UTP solo si está activo |
 | P9 | Formalización | Una implementación real requiere un convenio UTP–Altaplaza que defina responsable y encargado del tratamiento, finalidad, plazo de conservación de los canjes y procedimiento ante incidentes |
 
+**Despliegue de prueba en un servidor** ([`docs/despliegue-aws.md`](../despliegue-aws.md)): solo estudiantes simulados; MySQL, el mock de la UTP y la API quedan en la red interna y solo se publica el sitio por https; el servidor web no guarda la URL en sus registros (P6); con `ENTORNO=produccion` la API no arranca si conserva las claves de desarrollo.
+
 ## 8. Base para la integración real con la UTP (DITIC)
 
 1. **Convenio** UTP–Altaplaza (lineamiento P9) y emisión de credenciales OAuth2 propias para ActitUd con el scope `estudiantes.estado:read`.

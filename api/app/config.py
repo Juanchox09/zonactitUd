@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,6 +11,8 @@ class Configuracion(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
+    # "produccion" en un servidor: obliga a usar claves propias.
+    entorno: str = "desarrollo"
     database_url: str = "mysql+pymysql://actitud:actitud_local@localhost:3306/actitud?charset=utf8mb4"
     cors_origin: str = "http://localhost:5173"
     rate_limit_max: int = 30
@@ -38,6 +41,16 @@ class Configuracion(BaseSettings):
     ventana_canje_min: int = 10
     # Meta de tiempo de respuesta para el reporte de validación (objetivo 6). Se reporta qué % la cumple.
     meta_respuesta_ms: int = 2000
+
+    @model_validator(mode="after")
+    def exigir_claves_propias(self) -> Configuracion:
+        if self.entorno == "produccion":
+            de_desarrollo = [campo.upper() for campo in ("clave_sesion", "clave_anonimizacion", "admin_contrasena",
+                                                         "utp_client_secret")
+                             if getattr(self, campo) == type(self).model_fields[campo].default]
+            if de_desarrollo:
+                raise ValueError(f"En producción faltan claves propias: {', '.join(de_desarrollo)}")
+        return self
 
     @property
     def origenes_cors(self) -> list[str]:

@@ -1,0 +1,23 @@
+{
+	# La cédula y el QR viajan en la cadena de consulta: los registros no guardan la URL (lineamiento P6).
+	log default {
+		format filter {
+			wrap json
+			request>uri delete
+		}
+	}
+}
+
+{$DOMINIO} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy api:4000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

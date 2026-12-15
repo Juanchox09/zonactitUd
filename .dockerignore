@@ -1,0 +1,6 @@
+# Contexto de deploy/web.Dockerfile: solo hace falta frontend/ y deploy/
+**/node_modules
+**/dist
+**/.env
+.git
+docs

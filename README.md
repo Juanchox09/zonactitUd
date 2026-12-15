@@ -176,4 +176,4 @@ docker compose exec api python -m scripts.sembrar_reporteria --reiniciar --sin-h
 - [ ] Quitar del frontend los colaboradores, egresados y la búsqueda por código de carnet; el alcance es solo estudiantes
 - [ ] Eliminar `backend/` (Node.js)
 - [x] Repositorio en GitHub (versión de demostración en GitHub Pages)
-- [ ] Despliegue en la nube: opcional, el anteproyecto vigente no lo exige
+- [ ] Despliegue en la nube: opcional, el anteproyecto vigente no lo exige. Archivos listos en [`docs/despliegue-aws.md`](docs/despliegue-aws.md); falta ejecutarlo en el servidor
