@@ -21,7 +21,7 @@
 | Tipo de muestreo | No probabilístico por conveniencia, con cuotas por facultad para que ninguna quede sin representación |
 | Tamaño de muestra | **n = 353** para un 95 % de confianza y un 5 % de error, con p = 0.5 y corrección por población finita. Mínimo aceptable: **n = 204**, con 95 % de confianza y 6.5 % de error |
 | Modalidad | Formulario en línea (Google Forms o Microsoft Forms con la cuenta @utp.ac.pa), difundido por QR en el campus y en grupos de estudiantes |
-| Duración estimada | 5 a 7 minutos |
+| Duración estimada | Unos 4 minutos |
 | Anonimato | No se piden nombre, cédula ni correo. Solo datos agregables |
 | Filtro | Solo continúan quienes declaran estar matriculados este semestre en el Campus Central |
 
@@ -35,7 +35,7 @@ n = 4,300 × 3.8416 × 0.25 / (0.0025 × 4,299 + 0.9604) = 4,129.72 / 11.7079 �
 
 ### A.2 Texto de presentación (consentimiento)
 
-> Hola. Esta encuesta es parte del trabajo de graduación "Sistema de validación digital mediante código QR del carnet estudiantil de la UTP para la gestión de descuentos en Altaplaza Mall" (Lic. en Desarrollo de Software, FISC). Es anónima: no pedimos tu nombre, cédula ni correo, y las respuestas se analizan solo de forma agrupada. Toma unos 5 minutos y es voluntaria; puedes dejarla en cualquier momento. Al continuar aceptas participar.
+> Hola. Esta encuesta es parte del trabajo de graduación "Sistema de validación digital mediante código QR del carnet estudiantil de la UTP para la gestión de descuentos en Altaplaza Mall" (Lic. en Desarrollo de Software, FISC). Es anónima: no pedimos tu nombre, cédula ni correo, y las respuestas se analizan solo de forma agrupada. Toma unos 4 minutos y es voluntaria; puedes dejarla en cualquier momento. Al continuar aceptas participar.
 >
 > ☐ Acepto participar
 
@@ -47,75 +47,69 @@ n = 4,300 × 3.8416 × 0.25 / (0.0025 × 4,299 + 0.9604) = 4,129.72 / 11.7079 �
    ○ Sí ○ No → *fin de la encuesta*
 2. ¿En qué facultad estudias?
    ○ Ingeniería Civil ○ Ingeniería Eléctrica ○ Ingeniería Industrial ○ Ingeniería Mecánica ○ Ingeniería de Sistemas Computacionales ○ Ciencias y Tecnología
-3. ¿En qué año de la carrera estás?
-   ○ 1.º ○ 2.º ○ 3.º ○ 4.º ○ 5.º o más
-4. ¿Cuál es tu rango de edad?
-   ○ 17–19 ○ 20–22 ○ 23–25 ○ 26–29 ○ 30 o más
-5. ¿En qué jornada asistes principalmente?
-   ○ Mañana ○ Tarde ○ Noche ○ Mixta
 
 **Sección 2: Relación con Altaplaza Mall (volumen potencial)**
 
-6. ¿Con qué frecuencia visitas Altaplaza Mall?
+3. ¿Con qué frecuencia visitas Altaplaza Mall?
    ○ Nunca ○ Menos de una vez al mes ○ 1 a 3 veces al mes ○ 1 vez por semana ○ Más de una vez por semana
-7. ¿En qué días sueles ir? *(selección múltiple)*
+4. ¿En qué días sueles ir? *(selección múltiple)*
    ☐ Lunes a jueves ☐ Viernes ☐ Sábado ☐ Domingo
-8. ¿En qué horario sueles ir?
-   ○ Antes de las 12:00 ○ 12:00–15:00 ○ 15:00–18:00 ○ Después de las 18:00
-9. ¿Para qué vas principalmente? *(selección múltiple)*
+5. ¿En qué horario sueles ir?
+   ○ Antes de las 12:00 ○ 12:00 a 14:59 ○ 15:00 a 17:59 ○ Después de las 18:00
+6. ¿Para qué vas principalmente? *(selección múltiple)*
    ☐ Comer ☐ Comprar ropa o calzado ☐ Entretenimiento ☐ Estudiar o reunirme ☐ Servicios (banco, óptica, etc.) ☐ Otro: ____
-10. En una visita típica, ¿cuánto gastas aproximadamente?
-    ○ Menos de B/. 5 ○ B/. 5–15 ○ B/. 15–30 ○ B/. 30–60 ○ Más de B/. 60
+7. En una visita típica, ¿cuánto gastas aproximadamente?
+   ○ Menos de B/. 5 ○ B/. 5 a 15 ○ B/. 15 a 30 ○ B/. 30 a 60 ○ Más de B/. 60
 
 **Sección 3: Conocimiento y uso del programa ACTITUD (brechas)**
 
-11. ¿Conoces el programa ACTITUD de Altaplaza Mall?
-    ○ Sí, y lo he usado ○ Sí, pero nunca lo he usado ○ No lo conocía → *pasa a la pregunta 15*
-12. ¿Tienes la tarjeta física ACTITUD?
-    ○ Sí ○ La tuve pero la perdí o se dañó ○ No
-13. ¿Alguna vez un comercio te pidió verificar que eres estudiante activo (además de la tarjeta)?
+8. ¿Conoces el programa ACTITUD de Altaplaza Mall?
+   ○ Sí, y lo he usado ○ Sí, pero nunca lo he usado ○ No lo conocía → *pasa a la pregunta 11*
+9. ¿Tienes la tarjeta física ACTITUD?
+   ○ Sí ○ La tuve pero la perdí o se dañó ○ No
+10. Además de mostrar tu tarjeta ACTITUD, ¿algún comercio te pidió tu carnet UTP u otra prueba de que eres estudiante activo?
     ○ Siempre ○ A veces ○ Nunca
-14. ¿Conoces a alguien que use el beneficio sin ser estudiante activo (egresado, retirado o con una tarjeta prestada)?
-    ○ Sí ○ No ○ Prefiero no responder
-15. ¿Qué te impide o te impediría usar el programa? *(selección múltiple)*
+11. ¿Qué te impide o te impediría usar el programa? *(selección múltiple)*
     ☐ No sabía que existía ☐ Trámite para obtener la tarjeta ☐ Olvido la tarjeta ☐ Los comercios no me interesan ☐ Los descuentos son bajos ☐ El personal no lo conoce o no lo aplica ☐ Otro: ____
 
 **Sección 4: Carnet digital y propuesta (aceptación)**
 
-16. ¿Tienes activo el carnet digital de la UTP con código QR en tu celular?
+12. ¿Tienes activo el carnet digital de la UTP con código QR en tu celular?
     ○ Sí ○ No, pero sé cómo obtenerlo ○ No sabía que existía
-17. ¿Qué tan dispuesto(a) estarías a mostrar el QR de tu carnet digital para recibir el descuento, en lugar de una tarjeta física?
+13. ¿Qué tan dispuesto(a) estarías a mostrar el QR de tu carnet digital para recibir el descuento, en lugar de una tarjeta física?
     *(1 = nada dispuesto, 5 = totalmente dispuesto)* ① ② ③ ④ ⑤
-18. Indica qué tan de acuerdo estás *(1 = totalmente en desacuerdo, 5 = totalmente de acuerdo)*:
+14. Indica qué tan de acuerdo estás *(1 = totalmente en desacuerdo, 5 = totalmente de acuerdo)*:
 
     | Afirmación | 1 | 2 | 3 | 4 | 5 |
     |---|---|---|---|---|---|
-    | a. Validar con el QR del carnet sería más rápido que con una tarjeta física | ○ | ○ | ○ | ○ | ○ |
+    | a. Creo que validar con el QR del carnet sería más rápido que con una tarjeta física | ○ | ○ | ○ | ○ | ○ |
     | b. Es justo que el descuento sea solo para estudiantes activos | ○ | ○ | ○ | ○ | ○ |
-    | c. Me sentiría cómodo(a) si el sistema registra mi canje con un código cifrado, sin guardar mi nombre ni mi cédula | ○ | ○ | ○ | ○ | ○ |
+    | c. Me sentiría cómodo(a) si el sistema no guarda mi nombre ni mi cédula cuando uso el descuento | ○ | ○ | ○ | ○ | ○ |
     | d. Usaría más el programa si no tuviera que cargar otra tarjeta | ○ | ○ | ○ | ○ | ○ |
 
-19. ¿Qué te preocuparía de validar con el QR? *(selección múltiple)*
+15. ¿Qué te preocuparía de validar con el QR? *(selección múltiple)*
     ☐ Privacidad de mis datos ☐ Que no haya señal o internet ☐ Batería del celular ☐ Que el cajero no sepa usarlo ☐ Nada ☐ Otro: ____
-20. Ordena del 1 (más) al 3 (menos) las categorías en las que te motivaría tener beneficios.
+16. Ordena del 1 (más) al 3 (menos) las categorías en las que te motivaría tener beneficios.
     ___ Shopping ___ Restaurantes ___ Entretenimiento
-21. Comentario o sugerencia (opcional): ____________________
+17. Comentario o sugerencia (opcional): ____________________
+
+> Nota: en Microsoft Forms cada afirmación de la pregunta 14 es una pregunta aparte, por eso el formulario tiene **21 preguntas** (17 en este documento). No se pregunta edad, año de carrera ni jornada: ningún cruce del plan de análisis las usa.
 
 ### A.4 Relación de cada pregunta con el objetivo
 
 | Lo que se busca | Preguntas | Indicador para el Capítulo I y el Capítulo III |
 |---|---|---|
-| Perfil | 2–5 | Distribución por facultad, año, edad y jornada |
-| Volumen potencial | 6–10 | % que visita el mall al menos una vez al mes × N ≈ estudiantes potenciales; gasto típico |
-| Brechas del proceso actual | 11–15 | % que conoce el programa o lo usa; % sin tarjeta; frecuencia de verificación; percepción de uso indebido |
-| Aceptación de la solución | 16–19 | % con carnet digital activo; disposición media (P17); acuerdo con las afirmaciones (P18) |
-| Diseño de la oferta | 20 | Preferencia por categoría de beneficio (insumo para los comercios) |
+| Perfil | 2 | Distribución por facultad |
+| Volumen potencial | 3–7 | % que visita el mall al menos una vez al mes × N ≈ estudiantes potenciales; gasto típico |
+| Brechas del proceso actual | 8–11 | % que conoce el programa o lo usa; % sin tarjeta; frecuencia con que el comercio pide prueba de estudiante activo; barreras de uso |
+| Aceptación de la solución | 12–15 | % con carnet digital activo; disposición media (P13); acuerdo con las afirmaciones (P14); preocupaciones (P15) |
+| Diseño de la oferta | 16 | Preferencia por categoría de beneficio (insumo para los comercios) |
 
 ### A.5 Plan de análisis
 
 1. **Depuración:** se eliminan las respuestas que no pasan el filtro (P1 = No) y los duplicados evidentes.
 2. **Estadística descriptiva:** frecuencias y porcentajes por pregunta; media y desviación estándar en las escalas 1–5.
-3. **Estimación del volumen potencial:** proporción que visita el mall al menos una vez al mes (P6) × 4,300, con su intervalo de confianza del 95 %.
+3. **Estimación del volumen potencial:** proporción que visita el mall al menos una vez al mes (P3) × 4,300. Como la muestra es por conveniencia, se presenta como estimación y no como intervalo de confianza inferencial.
 4. **Cruces:** facultad × frecuencia de visita; uso de ACTITUD × tenencia de tarjeta; carnet digital × disposición.
 5. **Presentación:** tablas y gráficos de barras en el Capítulo I (brechas) y en el Capítulo III (requisitos), con la exportación del formulario como anexo.
 
@@ -125,22 +119,22 @@ La versión preliminar está en [`formularios/Encuesta-estudiantes-MicrosoftForm
 
 1. Entrar a <https://forms.office.com> con la cuenta @utp.ac.pa → **Importación rápida** → subir el Word.
 2. Revisar lo que Forms no detecta solo:
-   - **Obligatorias:** todas, menos la 25.
-   - **Varias respuestas:** activar en las preguntas 8, 10, 16 y 23. Activar la opción **"Otro"** en las preguntas 10, 16 y 23 y borrar la opción de texto "Otro".
-   - **Escalas 1 a 5 (18 a 22):** se pueden dejar como opción única o convertir a **Calificación** (5 niveles). Las preguntas 19 a 22 también se pueden unir en una sola pregunta de tipo **Likert**.
-   - **Pregunta 24:** recrearla como tipo **Clasificación** con las mismas 4 opciones.
-   - **Pregunta 25:** tipo **Texto**, respuesta larga.
+   - **Obligatorias:** todas, menos la 21.
+   - **Varias respuestas:** activar en las preguntas 5, 7, 12 y 19. Activar la opción **"Otro"** en las preguntas 7, 12 y 19 y borrar la opción de texto "Otro".
+   - **Escalas 1 a 5 (14 a 18):** se pueden dejar como opción única o convertir a **Calificación** (5 niveles). Las preguntas 15 a 18 también se pueden unir en una sola pregunta de tipo **Likert**.
+   - **Pregunta 20:** recrearla como tipo **Clasificación** con las 3 opciones.
+   - **Pregunta 21:** tipo **Texto**, respuesta larga.
 3. **Ramificación** (menú ··· → *Agregar ramificación*):
    - Pregunta 2, respuesta "No" → *Fin del formulario*.
-   - Pregunta 12, respuesta "No lo conocía" → ir a la pregunta 16.
+   - Pregunta 9, respuesta "No lo conocía" → ir a la pregunta 12.
 4. **Configuración:** marcar *Cualquier persona puede responder* (o solo personas de la UTP), desmarcar *Registrar el nombre* y no pedir correo, para mantener el anonimato.
 5. Compartir el formulario con su **código QR** en el campus y en los grupos de estudiantes. Al cerrar, exportar las respuestas a Excel para el análisis (A.5).
 
 **Equivalencia de la numeración** (Forms numera el consentimiento como la pregunta 1):
 
-| Microsoft Forms | 1 | 2 a 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
+| Microsoft Forms | 1 | 2 a 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 |---|---|---|---|---|---|---|---|---|---|
-| Este documento (A.3) | Consentimiento | P1 a P17 | P18a | P18b | P18c | P18d | P19 | P20 | P21 |
+| Este documento (A.3) | Consentimiento | P1 a P13 | P14a | P14b | P14c | P14d | P15 | P16 | P17 |
 
 ---
 
